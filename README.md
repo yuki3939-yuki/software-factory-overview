@@ -41,35 +41,13 @@ Software Factory is built around five design principles:
 
 The following diagram illustrates the intended workflow, not a verified implementation.
 
-```mermaid
-flowchart TD
-    A["Requirements and prototype (where appropriate)"] --> B["Development plan"]
-    B --> C{"Human approval"}
-    C -->|Approved| D["Implementation"]
-    C -->|Revise| B
-    D --> E["Testing and independent review"]
-    E -->|Changes needed| D
-    E -->|Ready| F["Pull request"]
-    F --> G{"Human merge decision"}
-    G -->|Approved| H["Merge through Git provider"]
-    G -->|Revise| D
-```
+![Intended development workflow: requirements, plan, human approval, implementation, tests and independent review, pull request, human merge decision, and merge. Revision paths return to planning or implementation.](assets/diagrams/workflow-en.png)
 
 ## Continuous Improvement
 
 The long-term goal is to improve not only the software produced, but also the factory itself. Development outcomes and research into emerging technologies inform controlled experiments. Changes are evaluated against quality, security, reliability, and cost before adoption.
 
-```mermaid
-flowchart TD
-    A["Development outcomes"] --> B["Measurement and analysis"]
-    T["Technology research"] --> C["Controlled experiments"]
-    B --> C
-    C --> D["Evaluate evidence"]
-    D --> E{"Human adoption decision"}
-    E -->|Approved| F["Improve development workflows"]
-    E -->|Not approved| G["Record and defer"]
-    F --> A
-```
+![Continuous improvement: measure development outcomes, research technologies, run controlled experiments, evaluate evidence, and obtain human adoption approval or record and defer.](assets/diagrams/improvement-en.png)
 
 ## Roadmap
 
@@ -142,35 +120,13 @@ Software Factoryは、以下の5つの設計思想を軸としています。
 
 以下は設計上のワークフローであり、実装・動作検証済みの機能を示すものではありません。
 
-```mermaid
-flowchart TD
-    A["要件定義・必要に応じたプロトタイプ"] --> B["開発計画"]
-    B --> C{"人間による承認"}
-    C -->|承認| D["実装"]
-    C -->|修正| B
-    D --> E["テスト・独立レビュー"]
-    E -->|修正が必要| D
-    E -->|準備完了| F["プルリクエスト"]
-    F --> G{"人間によるマージ判断"}
-    G -->|承認| H["Gitプロバイダー上でマージ"]
-    G -->|修正| D
-```
+![想定開発フロー：要件定義、計画、人間承認、実装、テスト・独立レビュー、PR、人間によるマージ判断、マージ。修正時は計画または実装へ戻る。](assets/diagrams/workflow-ja.png)
 
 ## 継続的な計測と改善
 
 最終的な目標は、開発するソフトウェアだけでなく、開発基盤自体の継続的な改善です。開発成果と最新技術の調査をもとに管理された実証実験を行い、品質、セキュリティ、信頼性、コストの観点から採用可否を評価します。
 
-```mermaid
-flowchart TD
-    A["開発成果"] --> B["計測・分析"]
-    T["技術調査"] --> C["管理された実証実験"]
-    B --> C
-    C --> D["証拠に基づく評価"]
-    D --> E{"人間による採用判断"}
-    E -->|承認| F["開発工程の改善"]
-    E -->|見送り| G["記録・保留"]
-    F --> A
-```
+![改善サイクル：開発成果の計測・分析、技術調査、実証実験、評価、人間の採用判断、改善または記録・保留。](assets/diagrams/improvement-ja.png)
 
 ## ロードマップ
 
