@@ -1,0 +1,11 @@
+flowchart TD
+    A["Requirements and prototype (where appropriate)"] --> B["Development plan"]
+    B --> C{"Human approval"}
+    C -->|Approved| D["Implementation"]
+    C -->|Revise| B
+    D --> E["Testing and independent review"]
+    E -->|Changes needed| D
+    E -->|Ready| F["Pull request"]
+    F --> G{"Human merge decision"}
+    G -->|Approved| H["Merge through Git provider"]
+    G -->|Revise| D
