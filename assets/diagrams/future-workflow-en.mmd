@@ -1,0 +1,11 @@
+flowchart TD
+    A["Requirements and prototype (where appropriate)"] --> B["Requirements gate"]
+    B --> C["Design and development plan"]
+    C --> D["Design / plan gate"]
+    D --> E["Implementation, testing, independent review & security checks"]
+    E --> F["Pull request"]
+    F --> G["Completion gate — AI coordinator in the autonomous mode"]
+    G -->|Revise| E
+    G --> H["Independent authorization and policy checks"]
+    H -->|Allowed| I["Merge (if authorized)"]
+    H -->|Denied / uncertain| J["Hold / human review"]

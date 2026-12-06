@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.18", nodesep="0.28", ranksep="0.38", splines=polyline, dpi=150];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK JP", fontsize=14, color="#65768A", fontcolor="#162A40", fillcolor="#F0F4F8", penwidth=1.25, margin="0.19,0.10"];
+edge [color="#536578", fontname="Noto Sans CJK JP", fontcolor="#536578", fontsize=11, arrowsize=0.7, penwidth=1.1];
+req [label="要件定義・必要に応じたプロトタイプ"]; g1 [label="要件承認ゲート", fillcolor="#FFF2D6", color="#B7791F"]; design [label="設計・開発計画"]; g2 [label="設計・計画承認ゲート", fillcolor="#FFF2D6", color="#B7791F"]; impl [label="実装・テスト・独立レビュー\nセキュリティ検査"]; pr [label="プルリクエスト"]; g3 [label="完了承認ゲート\n全自動モードでは統括AIが品質判定", fillcolor="#FFF2D6", color="#B7791F"]; core [label="独立した認可・ポリシー検査", fillcolor="#FFF2D6", color="#B7791F"]; merge [label="マージ（許可された場合）", fillcolor="#E1F3E9", color="#39805B"]; hold [label="保留・人間による判断", fillcolor="#FCE8E5", color="#A45A50"];
+req -> g1 -> design -> g2 -> impl -> pr -> g3 -> core;
+core -> merge [label="許可"];
+core -> hold [label="拒否・不明"];
+g3 -> impl [label="修正", style=dashed, constraint=false];
+{rank=same; merge; hold;}
+}

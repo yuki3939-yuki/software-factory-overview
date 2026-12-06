@@ -1,0 +1,11 @@
+digraph G {
+graph [rankdir=TB, bgcolor="#FFFFFF", pad="0.18", nodesep="0.28", ranksep="0.38", splines=polyline, dpi=150];
+node [shape=box, style="rounded,filled", fontname="Noto Sans CJK JP", fontsize=14, color="#65768A", fontcolor="#162A40", fillcolor="#F0F4F8", penwidth=1.25, margin="0.19,0.10"];
+edge [color="#536578", fontname="Noto Sans CJK JP", fontcolor="#536578", fontsize=11, arrowsize=0.7, penwidth=1.1];
+req [label="Requirements and prototype\n(where appropriate)"]; g1 [label="Requirements gate", fillcolor="#FFF2D6", color="#B7791F"]; design [label="Design and development plan"]; g2 [label="Design / plan gate", fillcolor="#FFF2D6", color="#B7791F"]; impl [label="Implementation, testing,\nindependent review & security checks"]; pr [label="Pull request"]; g3 [label="Completion gate\nAI coordinator in the autonomous mode", fillcolor="#FFF2D6", color="#B7791F"]; core [label="Independent authorization\nand policy checks", fillcolor="#FFF2D6", color="#B7791F"]; merge [label="Merge (if authorized)", fillcolor="#E1F3E9", color="#39805B"]; hold [label="Hold / human review", fillcolor="#FCE8E5", color="#A45A50"];
+req -> g1 -> design -> g2 -> impl -> pr -> g3 -> core;
+core -> merge [label="Allowed"];
+core -> hold [label="Denied / uncertain"];
+g3 -> impl [label="Revise", style=dashed, constraint=false];
+{rank=same; merge; hold;}
+}
